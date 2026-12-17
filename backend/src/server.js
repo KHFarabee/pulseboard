@@ -4,8 +4,8 @@ const start = async () => {
     try {
         const server = Hapi.server(
             {
-                port: 3000,
-                host: 'localhost'
+                port: Number(process.env.PORT) || 3000,
+                host: process.env.HOST || 'localhost'
             }
         )
         server.route({
